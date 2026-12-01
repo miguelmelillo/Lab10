@@ -16,4 +16,18 @@ class Controller:
         * Numero di Collegamenti
         * Lista di Collegamenti che superano l'importo indicato come soglia
         """
-        # TODO
+        if not self._view.importo_medio_minimo.value.isdigit():
+            self._view.show_alert("Inserisci un valore valido!")
+            return
+        else:
+            self._model.costruisci_grafo(self._view.importo_medio_minimo.value)
+            num_filiali = self._model.get_num_nodes()
+            num_collegamenti = self._model.get_num_edges()
+            lista_collegamenti = self._model._edges
+            self._view.lista_visualizzazione.controls.append(ft.Text(f"Numero di filiali: {num_filiali}"))
+            self._view.lista_visualizzazione.controls.append(ft.Text(f"Numero di collegamenti: {num_collegamenti}"))
+            for i in range(len(lista_collegamenti)):
+                self._view.lista_visualizzazione.controls.append(ft.Text(f"{i+1}) [{self._model._nodes[lista_collegamenti[i][0]]} -> {self._model._nodes[lista_collegamenti[i][1]]}] -- Importo medio per bonifico: € {lista_collegamenti[i][2]:.2f}"))
+
+
+
